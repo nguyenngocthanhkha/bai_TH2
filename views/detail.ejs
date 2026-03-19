@@ -1,0 +1,26 @@
+<%- include('layouts/header') %>
+
+<section class="projects-section" id="detail">
+    <div class="container px-4 px-lg-5">
+        <h2 class="text-center mb-5">Project Detail</h2>
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="card shadow-sm mb-4">
+                    <img src="/assets/img/<%= project.image %>" class="card-img-top" alt="<%= project.name %>">
+                    <div class="card-body">
+                        <h3 class="card-title"><%= project.name %></h3>
+                        <p class="card-text"><%= project.description %></p>
+                        <% if(project.status === 'done') { %>
+                            <span class="badge bg-success">Done</span>
+                        <% } else { %>
+                            <span class="badge bg-warning">In Progress</span>
+                        <% } %>
+                        <a href="/list" class="btn btn-secondary mt-3">Back to List</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<%- include('layouts/footer') %>
